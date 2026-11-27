@@ -119,6 +119,8 @@ CRONS="
 # Idempotente pelo índice único (recurrence_source_id, due_date) — duas rodadas
 # juntas gravam uma ocorrência só.
 */10 * * * *|45|api/v1/cron/task-recurrence
+# VIVA — avisos do roadmap ao cliente (camada da Viva Films, lib/viva/).
+*/2 * * * *|50|api/v1/cron/viva-avisos
 */15 * * * *|45|api/v1/cron/agenda-expira-pendentes
 */15 * * * *|60|api/v1/cron/risk-watcher
 # O CASO PARADO. De hora em hora, e não a cada 5 minutos: o prazo é de 24h, e
