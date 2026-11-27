@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self'; frame-src 'self' about: data: blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orçamentos</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="crm-tema.css">
+<script src="crm-tema.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand" id="brand"></div>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <div class="spacer"></div>
+  <div class="histbtns">
+    <button id="btn-undo" title="Desfazer (Ctrl+Z)" aria-label="Desfazer" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button id="btn-redo" title="Refazer (Ctrl+Y)" aria-label="Refazer" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+  </div>
+  <button class="ratechip" id="ratechip" title="Câmbio em uso"></button>
+  <div class="winbtns" id="winbtns">
+    <button data-win="min" title="Minimizar" aria-label="Minimizar"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor" stroke-width="1"/></svg></button>
+    <button data-win="max" title="Maximizar" aria-label="Maximizar"><svg width="10" height="10" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg></button>
+    <button data-win="close" class="close" title="Fechar" aria-label="Fechar"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1"/></svg></button>
+  </div>
+</header>
+<main class="main" id="main">
+  <section class="view" id="view-home"></section>
+  <section class="view" id="view-list"></section>
+  <section class="view" id="view-edit"></section>
+  <section class="view" id="view-contract"></section>
+  <section class="view" id="view-clients"></section>
+  <section class="view" id="view-testimonials"></section>
+  <section class="view" id="view-catalog"></section>
+  <section class="view" id="view-company"></section>
+  <section class="view" id="view-rates"></section>
+  <section class="view" id="view-settings"></section>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="web-api.js"></script>
+<script src="calc.js"></script>
+<script src="qr.js"></script>
+<script src="pdf.js"></script>
+<script src="contract-text.js"></script>
+<script src="core.js"></script>
+<script src="editor.js"></script>
+<script src="versions.js"></script>
+<script src="contracts.js"></script>
+<script src="views.js"></script>
+</body>
+</html>

@@ -879,6 +879,47 @@ const HOSTS_DECLARADOS: Record<string, EntradaDeHost> = {
     motivo:
       "API do sistema de clínicas Amigo, origem FIXA do transporte (`lib/amigo/transport.ts`): só é chamada com o módulo `amigo` instalado e um token cadastrado pela empresa. Não há campo para URL livre — o host fixo é o que impede a credencial de ir a outro destino.",
   },
+  // ── VIVA (fork): avisos do roadmap por e-mail ──
+  "api.resend.com": {
+    categoria: "FORNECEDOR",
+    motivo:
+      "API REST da Resend, destino FIXO do e-mail dos avisos do roadmap (`lib/viva/roadmap/enviar.ts`): só é chamada com `VIVA_RESEND_API_KEY` configurada; sem ela o aviso fica como simulado.",
+  },
+  "www.lamoneda.com.py": {
+    categoria: "FORNECEDOR",
+    motivo:
+      "VIVA (fork): site da casa de câmbio La Moneda, de onde o Orçamentos da Viva lê a cotação (`lib/viva/precifica/cambio.ts`); só é chamado quando alguém pede a cotação na tela.",
+  },
+  "www.bonanzacambios.com.py": {
+    categoria: "FORNECEDOR",
+    motivo:
+      "VIVA (fork): quadro de cotações da Bonanza Cambios (`lib/viva/precifica/cambio.ts`), lido só quando alguém pede a cotação.",
+  },
+  "mundialcambios.com.py": {
+    categoria: "FORNECEDOR",
+    motivo:
+      "VIVA (fork): site da Mundial Cambios (`lib/viva/precifica/cambio.ts`), lido só quando alguém pede a cotação.",
+  },
+  "translate.googleapis.com": {
+    categoria: "FORNECEDOR",
+    motivo:
+      "VIVA (fork): tradução dos textos do orçamento (`lib/viva/precifica/servicos.ts`), chamada só pelo botão de traduzir.",
+  },
+  "api.mymemory.translated.net": {
+    categoria: "FORNECEDOR",
+    motivo:
+      "VIVA (fork): tradutor de reserva do orçamento (`lib/viva/precifica/servicos.ts`), quando o Google não responde.",
+  },
+  "brasilapi.com.br": {
+    categoria: "FORNECEDOR",
+    motivo:
+      "VIVA (fork): consulta pública de CNPJ para preencher o cliente do orçamento (`lib/viva/precifica/servicos.ts`).",
+  },
+  "publica.cnpj.ws": {
+    categoria: "FORNECEDOR",
+    motivo:
+      "VIVA (fork): consulta de CNPJ de reserva (`lib/viva/precifica/servicos.ts`), quando a BrasilAPI não responde.",
+  },
   // ── Web Push: o serviço de push do navegador, destino do envio ──
   "fcm.googleapis.com": {
     categoria: "FORNECEDOR",

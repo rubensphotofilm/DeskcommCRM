@@ -133,6 +133,7 @@ describe("sidebarGroups", () => {
       "/app/kanban",
       "/app/contacts",
       "/app/tasks",
+      "/app/viva/roadmaps", // VIVA: o roadmap do projeto, uso diário da Viva (lib/viva/navegacao.ts)
       // "/app/calls" (telefonia por SIP) NÃO entra aqui, e a ausência é a
       // decisão: o módulo é OPCIONAL e nasce desligado (doc 27), então a porta
       // no sidebar custaria um item a TODA instalação — e o vigésimo item é o
@@ -192,6 +193,9 @@ describe("hubSections", () => {
       // rotina do dia, não preparação nem fechamento. `sidebar: false` deixa o
       // menu do dia a dia com os 20 itens de sempre; a porta é o hub e o ⌘K.
       "/app/tasks/planos",
+      // VIVA: Roadmaps e o roadmap dos planos, logo depois de Planos de tarefa.
+      "/app/viva/roadmaps",
+      "/app/viva/roadmaps/moldes",
       "/app/calls",
       // #3933: a fila de ligações ativas, ao lado do histórico de chamadas. Só com o módulo ligado.
       "/app/cold-call",

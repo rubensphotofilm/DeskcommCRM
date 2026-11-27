@@ -1,3 +1,4 @@
+import { NAV_VIVA_ATENDIMENTO, NAV_VIVA_CRM } from "@/lib/viva/navegacao"; // VIVA
 import type { Role } from "@/lib/auth/types";
 import { PAPEL_MINIMO_DA_CENTRAL } from "@/lib/ai/inbox-destino";
 import type { ModuloOpcional } from "@/lib/instalacao/modulos";
@@ -244,6 +245,7 @@ export const NAV_CATALOG = [
     group: "atendimento",
     sidebar: true,
   },
+  ...NAV_VIVA_ATENDIMENTO, // VIVA — camada da Viva Films (lib/viva/navegacao.ts)
 
   // ---- CRM — o funil ----
   {
@@ -345,6 +347,7 @@ export const NAV_CATALOG = [
     group: "crm",
     section: "O dia a dia da venda",
   },
+  ...NAV_VIVA_CRM, // VIVA — camada da Viva Films (lib/viva/navegacao.ts)
   {
     // Módulo VoIP (migration 0347). No grupo do CRM pelo mesmo critério de
     // Tarefas: quem atende confere ligações perdidas e transcrições no dia a
@@ -1019,7 +1022,7 @@ export const NAV_CATALOG = [
     // pessoa — orçamento e criativo são da empresa inteira. Mesmo grau dos
     // outros dois vizinhos do grupo.
     minRole: "manager",
-    sidebar: true,
+    // VIVA: fora do sidebar (segue em "Ver tudo em Análise") para Orçamentos e Roadmaps caberem no teto de 15.
   },
   {
     href: "/app/ads/google",
@@ -1043,7 +1046,7 @@ export const NAV_CATALOG = [
     icon: "ClockCounterClockwise",
     group: "analise",
     section: "Os números do período",
-    sidebar: true,
+    // VIVA: fora do sidebar (segue em "Ver tudo em Análise") para Orçamentos e Roadmaps caberem no teto de 15.
   },
   {
     // Em Análise, e não em Atendimento: porta de módulo mora em grupo com hub

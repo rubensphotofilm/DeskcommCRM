@@ -8,6 +8,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { logger } from "@/lib/logger";
+import { idsDeOrgsParadas } from "@/lib/organizacao/operante";
 
 import { planejarAvisos, semRepetidos, type Destinatario } from "./avisos";
 import { montarVisao, tituloDoProjeto } from "./dados";
@@ -40,8 +41,11 @@ export async function rodadaDoVigia(db: SupabaseClient, agora = new Date()): Pro
     .limit(300);
   if (error) throw new Error(error.message);
 
+  // Organização suspensa ou cancelada não manda aviso para cliente nenhum.
+  const paradas = new Set(await idsDeOrgsParadas(db));
   const r: ResultadoDaRodada = { roadmaps: 0, enviados: 0, falhas: 0, simulados: 0 };
   for (const roadmap of (data ?? []) as LinhaDoRoadmap[]) {
+    if (paradas.has(roadmap.organization_id)) continue;
     if (!roadmap.avisar_email && !roadmap.avisar_whatsapp) continue;
     r.roadmaps++;
     try {

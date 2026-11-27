@@ -1,0 +1,68 @@
+# Camada da Viva Films
+
+Este fork (`rubensphotofilm/deskcommcrm`, branch `viva`) é o DeskcommCRM com
+uma camada a mais, da Viva Films. A regra é uma só: **a camada soma, não
+troca**. Nada do que o CRM já faz muda de comportamento, e a atualização do
+CRM oficial continua entrando por merge.
+
+## Onde mora cada coisa
+
+| O quê | Onde |
+|---|---|
+| Regras e acesso a dados | `lib/viva/` |
+| Rotas | `app/api/v1/viva/` e `app/api/v1/cron/viva-avisos/` |
+| Telas da equipe | `app/app/viva/` |
+| Página do cliente (link do roadmap) | `app/viva/r/[token]/` |
+| Orçamentos (Precifica) | `public/viva/precifica/` (app embutido) |
+| Banco | `supabase/viva/*.sql` (fora de `migrations/` e do `baseline.sql`) |
+| Textos em espanhol | `lib/i18n/viva.ts` |
+| Portas no menu | `lib/viva/navegacao.ts` |
+
+## Linhas que a camada pôs em arquivos do CRM
+
+São poucas e marcadas com `VIVA`, para o merge do oficial ser fácil:
+
+- `lib/navigation/catalogo.ts`: importa `lib/viva/navegacao.ts`, espalha as
+  portas da Viva, e tira **Atividades** e **Meta Ads** do menu lateral (seguem em
+  "Ver tudo em Análise") para Orçamentos e Roadmaps caberem no teto de 15.
+- `lib/i18n/dicionario.ts`: espalha `TEXTOS_DA_VIVA`.
+- `lib/auth/public-paths.ts`: libera `/viva/r/<token>` (o link do cliente).
+- `docker/scheduler/entrypoint.sh`: o cron `viva-avisos` a cada 2 minutos.
+- Testes de cerca que listam portas e hosts: as linhas `VIVA` em
+  `tests/unit/branding.test.ts` (hosts de fornecedor) e nas listas exatas de
+  navegação.
+
+## Banco
+
+`supabase/viva/001_roadmap.sql` e `002_precifica.sql` são idempotentes e só
+criam tabelas `viva_*`, com RLS por organização. Aplicar, depois do
+`update.sh`, em ordem:
+
+```bash
+for f in supabase/viva/*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"; done
+```
+
+## Variáveis de ambiente (todas opcionais)
+
+| Variável | Para quê | Sem ela |
+|---|---|---|
+| `VIVA_URL_PUBLICA` | base do link do cliente | usa `NEXT_PUBLIC_APP_URL` |
+| `VIVA_RESEND_API_KEY` | e-mail dos avisos | aviso fica "simulado" |
+| `VIVA_EMAIL_FROM`, `VIVA_EMAIL_REPLY_TO` | remetente e resposta | padrão da Viva |
+| `VIVA_CRM_TOKEN` | token `dsk_` para o WhatsApp dos avisos | aviso fica "simulado" |
+| `VIVA_CRM_URL_INTERNA` | onde o app se chama | `http://127.0.0.1:3000` |
+
+## Roadmap
+
+O roadmap de um negócio é montado das **tarefas** dele. O "molde" de cada
+Plano de tarefa diz em que fase cada passo cai, se o cliente vê e com que nome.
+Ajuste por tarefa vence o molde. A camada só LÊ `crm_tasks`. O cron
+`viva-avisos` manda "etapa concluída" e "lembrete de prazo" por e-mail e
+WhatsApp, com chave única para não repetir, e silêncio no WhatsApp entre 21h e 8h.
+
+## Orçamentos
+
+Primeira versão: o Precifica Viva roda numa moldura (`srcDoc`) dentro de
+`/app/viva/orcamentos`, com as cores e a fonte do CRM (`crm-tema.css`), e os
+dados no banco (`viva_precifica`, uma linha por organização, cópia por dia
+guardada 30 dias). As telas vão ser reescritas em React aos poucos.

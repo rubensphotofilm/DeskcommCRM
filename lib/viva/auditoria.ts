@@ -22,7 +22,9 @@ export type AcaoDaViva =
   | "viva.orcamento_aprovado"
   | "viva.contrato_gravado"
   | "viva.contrato_apagado"
-  | "viva.precifica_ajustes";
+  | "viva.precifica_ajustes"
+  | "viva.precifica_gravado"
+  | "viva.precifica_imagem";
 
 export function auditarViva(e: {
   acao: AcaoDaViva;

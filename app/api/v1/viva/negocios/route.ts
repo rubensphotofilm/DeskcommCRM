@@ -5,6 +5,7 @@
 import type { NextRequest } from "next/server";
 
 import { ok, fail } from "@/lib/api/wrappers";
+import { nomeDoContato } from "@/lib/contacts/rotulo-do-contato";
 import { entrarNaRota } from "@/lib/viva/rota";
 
 export const dynamic = "force-dynamic";
@@ -35,7 +36,7 @@ export async function GET(req: NextRequest): Promise<Response> {
         id: x.id,
         title: x.title,
         status: x.status,
-        contato: x.contact ? { id: x.contact.id, nome: x.contact.display_name || x.contact.name || "" } : null,
+        contato: x.contact ? { id: x.contact.id, nome: nomeDoContato(x.contact) ?? "" } : null,
       };
     }),
     { requestId: e.requestId },

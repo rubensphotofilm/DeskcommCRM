@@ -1,0 +1,44 @@
+/*
+ * VIVA — o Precifica com a cara do CRM. Carregado DEPOIS do styles.css: troca
+ * só os tokens (cores, fonte, cantos) e esconde o que já existe na moldura do
+ * CRM. O crm-tema.js copia da página do CRM as cores em uso (inclusive a cor
+ * da marca escolhida em Aparência) e o tema claro/escuro.
+ */
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-hyperlegible-400-latin-latin-ext.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-hyperlegible-700-latin-latin-ext.woff2) format("woff2");font-weight:500 900;font-display:swap}
+
+:root,[data-theme="light"]{
+  --bg:#faf9f6; --bg-sunk:#f5f3ee; --surface:#ffffff; --hover:#f5f3ee; --selected:#e4ebe0;
+  --ink:#1c1a16; --ink-2:#5d594f; --ink-3:#7d786c;
+  --rule:#d2cdbf; --hair:#e7e3da; --hair-2:#efece5;
+  --accent:#506d48; --accent-hover:#41573b; --accent-ink:#ffffff; --accent-soft:#506d481f;
+  --band:#1c1a16; --band-2:#2b2924; --band-ink:#faf9f6; --band-ink-2:#b5b0a3;
+  --ok:#5a8a5f; --warn:#b07a2b; --danger:#a94a3c;
+  --shadow:0 10px 30px -12px #1c1a1630; --scroll:#d2cdbf;
+}
+[data-theme="dark"]{
+  --bg:#161510; --bg-sunk:#1d1c17; --surface:#1d1c17; --hover:#272620; --selected:#2f3c2b;
+  --ink:#f5f4ef; --ink-2:#b5b2a6; --ink-3:#8e8b7f;
+  --rule:#444239; --hair:#33312a; --hair-2:#272620;
+  --accent:#82a077; --accent-hover:#a4ba9a; --accent-ink:#161510; --accent-soft:#82a07726;
+  --band:#f5f4ef; --band-2:#e4e2da; --band-ink:#161510; --band-ink-2:#605e54;
+  --ok:#82a077; --warn:#d09455; --danger:#c87263;
+  --shadow:0 14px 40px -12px #000000b0; --scroll:#444239;
+}
+:root{
+  --font:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+
+/* Dentro do CRM a moldura já tem marca e menu: a barra vira só abas. */
+html.em-crm .brand{display:none}
+html.em-crm .topbar{-webkit-app-region:no-drag;background:var(--surface)}
+html.em-crm .winbtns{display:none!important}
+
+/* Cantos e pesos do CRM (4px nos controles, 8px nos cartões). */
+.tab.is-active{box-shadow:inset 0 -2px 0 var(--accent)}
+.ff-h1{letter-spacing:-.02em;font-weight:700}
+.ff-h2{letter-spacing:-.01em;font-weight:700}
+input,select,textarea{border-radius:4px}
+button{border-radius:4px}
+.tab,.ratechip,.winbtns button{border-radius:0}

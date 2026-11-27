@@ -8,6 +8,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { nomeDoContato } from "@/lib/contacts/rotulo-do-contato";
 import { lePlanosDoSettings, type PlanoDeTarefas } from "@/lib/tarefas/plano";
 
 import { linkDoCliente } from "../config";
@@ -45,8 +46,9 @@ export async function lerOrganizacao(db: SupabaseClient, organizationId: string)
     .eq("id", organizationId)
     .maybeSingle();
   const o = data as { display_name?: string; timezone?: string; settings?: unknown } | null;
+  const nomeDaEmpresa = o ? o.display_name : undefined;
   return {
-    nome: o?.display_name ?? "",
+    nome: nomeDaEmpresa || "",
     fuso: (o?.timezone ?? "").trim() || "America/Sao_Paulo",
     planos: lePlanosDoSettings(o?.settings) as PlanoDeTarefas[],
   };
@@ -117,7 +119,7 @@ export async function lerNegocio(
     contato: l.contact
       ? {
           id: l.contact.id,
-          nome: l.contact.display_name || l.contact.name || "",
+          nome: nomeDoContato(l.contact) ?? "",
           email: l.contact.email,
           telefone: l.contact.phone_number,
         }
