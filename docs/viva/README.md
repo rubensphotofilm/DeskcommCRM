@@ -89,8 +89,22 @@ Para publicar uma versão da Viva:
    (conflito só nas linhas marcadas `VIVA`).
 2. Levar a `viva` para a `main` do fork (`git push origin viva:main`). O CI
    (`publish-image.yml`) constrói as imagens para amd64 e arm64.
-3. Criar a release no GitHub do fork, com tag `vX.Y.Z-viva.N` (o número do
-   oficial mais o contador da Viva). É a release que o "Atualizar" enxerga.
+3. Criar a release no GitHub do fork, com tag **numérica** `vX.Y.Z` (marcada
+   como "latest", não "pre-release"). É a release que o "Atualizar" enxerga.
+   Sufixo como `-viva.1` NÃO serve: o kit recusa (`preflight_plataforma_atualizacao`
+   em `_common.sh` exige `^v[0-9]+\.[0-9]+\.[0-9]+$`). A Viva usa o número do
+   oficial com o último dígito à frente: oficial `v1.128.0` → Viva `v1.128.1`,
+   `v1.128.2`…; ao trazer um oficial novo, segue dele (`v1.129.1`).
+
+A primeira ida de uma VPS que ainda está no oficial não passa pelo botão: o
+`update.sh` que está no disco é o oficial e procura as imagens no GHCR dele.
+Uma vez só, na pasta do CRM:
+
+```bash
+git remote set-url origin https://github.com/rubensphotofilm/DeskcommCRM
+git fetch origin --tags && git checkout vX.Y.Z
+bash hostgator-setup-kit/update.sh --to vX.Y.Z --force
+```
 
 Uma vez só, no GitHub do fork: ligar o **Actions** e deixar os pacotes do
 GHCR **públicos** (Package settings › Change visibility), senão a VPS não
