@@ -28,9 +28,11 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
+import { useTagDeIdioma } from "@/hooks/i18n/useLocaleDeData";
 import { useT } from "@/hooks/i18n/useT";
 import { apiClient } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/types";
+import { copyToClipboard } from "@/lib/clipboard";
 import {
   ArrowBendUpLeft,
   ArrowSquareOut,
@@ -167,9 +169,8 @@ function LinkDoCliente({ link, ativo }: { link: string; ativo: boolean }) {
         type="button"
         variant="outline"
         onClick={() => {
-          void navigator.clipboard.writeText(link).then(
-            () => toast.success(t("Link do cliente copiado.")),
-            () => toast.error(t("Não foi possível copiar.")),
+          void copyToClipboard(link).then((copiou) =>
+            copiou ? toast.success(t("Link do cliente copiado.")) : toast.error(t("Não foi possível copiar.")),
           );
         }}
       >
@@ -514,6 +515,7 @@ function Linha({ rotulo, id, valor, onChange }: { rotulo: string; id: string; va
 
 function HistoricoDeAvisos({ avisos }: { avisos: Aviso[] }) {
   const t = useT();
+  const tagIdioma = useTagDeIdioma();
   const motivo: Record<string, string> = {
     concluido: t("Etapa concluída"),
     lembrete: t("Lembrete"),
@@ -538,7 +540,7 @@ function HistoricoDeAvisos({ avisos }: { avisos: Aviso[] }) {
                 {motivo[a.motivo] ?? a.motivo} · {a.canal === "email" ? t("E-mail") : "WhatsApp"} · {a.destino}
               </span>
               <span className={`text-xs ${a.status === "falhou" ? "text-destructive" : "text-muted-foreground"}`}>
-                {status[a.status] ?? a.status} · {new Date(a.created_at).toLocaleString()}
+                {status[a.status] ?? a.status} · {new Date(a.created_at).toLocaleString(tagIdioma)}
                 {a.status === "falhou" && a.detalhe ? ` · ${a.detalhe}` : ""}
               </span>
             </li>

@@ -7,12 +7,27 @@
  *
  * Canal sem chave configurada = `simulado`: o aviso fica no histórico, sem sair.
  */
+import { createHash } from "node:crypto";
+
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { logger } from "@/lib/logger";
 
 import { configDaViva } from "../config";
 import { horaDeSilencio, textoDoAviso, type AvisoPlanejado } from "./avisos";
+
+/**
+ * O `Idempotency-Key` do aviso: um UUID DERIVADO da chave do aviso (formato v5,
+ * SHA-1), e não aleatório. De propósito: se o envio saiu mas a resposta se
+ * perdeu, a rodada seguinte repete a MESMA chave e a Resend/o CRM não mandam de novo.
+ */
+export function uuidDoAviso(chave: string): string {
+  const h = createHash("sha1").update(`viva-aviso:${chave}`).digest();
+  h[6] = (h[6]! & 0x0f) | 0x50;
+  h[8] = (h[8]! & 0x3f) | 0x80;
+  const x = h.subarray(0, 16).toString("hex");
+  return `${x.slice(0, 8)}-${x.slice(8, 12)}-${x.slice(12, 16)}-${x.slice(16, 20)}-${x.slice(20, 32)}`;
+}
 
 const esc = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] as string);
@@ -28,12 +43,13 @@ export function htmlDoEmail(corpo: string, link: string, empresa: string): strin
 
 async function mandarEmail(para: string, assunto: string, html: string, chave: string): Promise<void> {
   const c = configDaViva();
+  const idempotencia = uuidDoAviso(chave);
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${c.resendKey}`,
       "Content-Type": "application/json",
-      "Idempotency-Key": chave.slice(0, 256),
+      "Idempotency-Key": idempotencia,
     },
     body: JSON.stringify({
       from: c.emailDe,
@@ -49,12 +65,13 @@ async function mandarEmail(para: string, assunto: string, html: string, chave: s
 
 async function mandarWhatsapp(telefone: string, texto: string, chave: string): Promise<void> {
   const c = configDaViva();
+  const idempotencia = uuidDoAviso(chave);
   const r = await fetch(`${c.crmUrlInterna}/api/v1/messages`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${c.crmToken}`,
       "Content-Type": "application/json",
-      "Idempotency-Key": chave.slice(0, 200),
+      "Idempotency-Key": idempotencia,
     },
     body: JSON.stringify({ phone_number: telefone, body: texto }),
     signal: AbortSignal.timeout(20_000),

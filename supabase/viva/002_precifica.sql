@@ -1,7 +1,7 @@
 -- VIVA 002 — Orçamentos e Contratos (o Precifica Viva dentro do CRM).
 --
--- CAMADA DA VIVA FILMS, como o 001: aplicado pelo deploy da Viva depois do
--- `update.sh` oficial, fora de `supabase/migrations/` e do `baseline.sql`.
+-- CAMADA DA VIVA FILMS, como o 001: aplicado pelo `update.sh` (_viva.sh) depois do
+-- `baseline.sql`, fora de `supabase/migrations/` e do próprio baseline.
 -- Idempotente. Nada aqui altera tabela, função, trigger ou policy do CRM.
 --
 -- O Precifica guarda tudo num documento só (orçamentos, contratos, clientes,

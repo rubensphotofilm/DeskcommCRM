@@ -1,3 +1,4 @@
+/* eslint-disable -- VIVA: código do Precifica Viva trazido como está (app embutido); as telas serão reescritas em React. */
 /* Precifica Viva — textos e montagem do contrato (PT e ES).
    Cada cláusula é um texto com variáveis {{nome}} e trechos condicionais [[flag|texto]] / [[!flag|texto]].
    Uma linha = um item numerado (1.1, 1.2…). Linhas vazias somem. */

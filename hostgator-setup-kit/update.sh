@@ -584,6 +584,12 @@ if [ -f supabase/baseline.sql ]; then
     c_ylw "  O app pode ainda funcionar."
     orientar_banco_incompleto
   fi
+  # VIVA: as tabelas da camada da Viva Films, depois do baseline (hostgator-setup-kit/_viva.sh).
+  if [ -f "$PROJECT_DIR/hostgator-setup-kit/_viva.sh" ]; then
+    # shellcheck source=_viva.sh
+    source "$PROJECT_DIR/hostgator-setup-kit/_viva.sh"
+    aplicar_banco_da_viva "$PROJECT_DIR" "$PROJECT_DIR/.deskcomm-banco.log"
+  fi
   # ── E AS REGRAS DE ISOLAMENTO SÃO CONFERIDAS ──────────────────────────────
   #
   # ## Por que isto existe

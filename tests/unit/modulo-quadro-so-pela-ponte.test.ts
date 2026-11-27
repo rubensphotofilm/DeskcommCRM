@@ -21,7 +21,14 @@ const RAIZ = process.cwd();
 const QUADRO = "components/modulo/QuadroDoModulo.tsx";
 
 /** Iframes que já existiam e NÃO são de módulo (pré-visualização de anexo PDF do cartão). */
-const IFRAMES_QUE_NAO_SAO_DE_MODULO = ["components/kanban/FileUploadCustomField.tsx"];
+const IFRAMES_QUE_NAO_SAO_DE_MODULO = [
+  "components/kanban/FileUploadCustomField.tsx",
+  // VIVA: o Precifica (Orçamentos) é app da própria origem, não módulo; as duas
+  // telas dele usam iframe só para a prévia do PDF.
+  "app/app/viva/orcamentos/_client.tsx",
+  "public/viva/precifica/contracts.js",
+  "public/viva/precifica/editor.js",
+];
 
 const PASTAS_IGNORADAS = new Set([
   "node_modules",

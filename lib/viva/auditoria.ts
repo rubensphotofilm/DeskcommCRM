@@ -10,6 +10,8 @@
 import { audit } from "@/lib/audit";
 import type { AuditAction } from "@/lib/audit/actions";
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export type AcaoDaViva =
   | "viva.roadmap_criado"
   | "viva.roadmap_editado"
@@ -35,13 +37,16 @@ export function auditarViva(e: {
   requestId: string;
   metadata?: Record<string, unknown>;
 }): void {
+  // `resource_id` é uuid na tabela: id que não é uuid (o do plano, por exemplo) vai no metadata.
+  const ehUuid = UUID.test(e.recursoId);
+  const uuidDoRecursoId = ehUuid ? e.recursoId : null;
   void audit({
     action: e.acao as unknown as AuditAction,
     actorUserId: e.actorUserId,
     organizationId: e.organizationId,
     resourceType: e.recurso,
-    resourceId: e.recursoId,
+    resourceId: uuidDoRecursoId,
     requestId: e.requestId,
-    metadata: e.metadata ?? {},
+    metadata: ehUuid ? (e.metadata ?? {}) : { ...(e.metadata ?? {}), recurso_id: e.recursoId },
   });
 }

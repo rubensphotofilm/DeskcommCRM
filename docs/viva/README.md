@@ -66,3 +66,32 @@ Primeira versão: o Precifica Viva roda numa moldura (`srcDoc`) dentro de
 `/app/viva/orcamentos`, com as cores e a fonte do CRM (`crm-tema.css`), e os
 dados no banco (`viva_precifica`, uma linha por organização, cópia por dia
 guardada 30 dias). As telas vão ser reescritas em React aos poucos.
+
+### Trazer os dados do app de PC
+
+Em **Orçamentos › Ajustes**, o botão **Importar a pasta do app de PC** pede a
+pasta dos dados do app (no app de PC: Ajustes › Abrir pasta dos dados). Sobem o
+`dados.json` e as imagens (logo, fotos), e cada imagem mantém o id que os
+orçamentos já citam. Importar de novo não duplica imagem. O que estava no CRM
+vira a cópia do dia antes de ser trocado.
+
+## Atualizar a VPS (este fork, não o oficial)
+
+O botão **Atualizar** do CRM e o `update.sh` puxam as imagens de
+`ghcr.io/rubensphotofilm/*` (o `IMG_NS` em `hostgator-setup-kit/_common.sh`)
+e o código de `rubensphotofilm/DeskcommCRM`. Logo, atualizar **não apaga** a
+camada da Viva, e o `update.sh` aplica `supabase/viva/*.sql` logo depois do
+baseline (`hostgator-setup-kit/_viva.sh`).
+
+Para publicar uma versão da Viva:
+
+1. Trazer o oficial: `git fetch upstream && git merge upstream/main` na `viva`
+   (conflito só nas linhas marcadas `VIVA`).
+2. Levar a `viva` para a `main` do fork (`git push origin viva:main`). O CI
+   (`publish-image.yml`) constrói as imagens para amd64 e arm64.
+3. Criar a release no GitHub do fork, com tag `vX.Y.Z-viva.N` (o número do
+   oficial mais o contador da Viva). É a release que o "Atualizar" enxerga.
+
+Uma vez só, no GitHub do fork: ligar o **Actions** e deixar os pacotes do
+GHCR **públicos** (Package settings › Change visibility), senão a VPS não
+consegue baixar as imagens.

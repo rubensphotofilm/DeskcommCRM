@@ -12,6 +12,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { tagDeIdioma } from "@/lib/i18n/datas";
 import { traduzir } from "@/lib/i18n/dicionario";
 import type { Idioma } from "@/lib/i18n/idiomas";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -31,7 +32,7 @@ function idiomaDoPedido(lang: string | undefined): Idioma {
 
 function dataLocal(iso: string, idioma: Idioma): string {
   const d = new Date(iso + "T12:00:00Z");
-  return d.toLocaleDateString(idioma === "es" ? "es-PY" : "pt-BR", {
+  return d.toLocaleDateString(tagDeIdioma(idioma), {
     day: "2-digit",
     month: "short",
     timeZone: "UTC",

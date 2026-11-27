@@ -1,3 +1,4 @@
+/* eslint-disable -- VIVA: código do Precifica Viva trazido como está (app embutido); as telas serão reescritas em React. */
 //---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript

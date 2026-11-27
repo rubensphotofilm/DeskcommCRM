@@ -2,7 +2,7 @@
 --
 -- CAMADA DA VIVA FILMS. Este arquivo NÃO é uma migration do DeskcommCRM e não
 -- entra em `supabase/migrations/` nem no `baseline.sql`: ele é aplicado pelo
--- deploy da Viva (`deploy/viva/aplicar-banco.sh`) DEPOIS do `update.sh` oficial.
+-- `update.sh` (hostgator-setup-kit/_viva.sh), logo depois do `baseline.sql` oficial.
 -- Idempotente: pode rodar quantas vezes for preciso.
 --
 -- REGRA DE OURO: nada aqui altera tabela, função, trigger ou policy do CRM.

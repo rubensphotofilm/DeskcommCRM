@@ -920,6 +920,18 @@ const HOSTS_DECLARADOS: Record<string, EntradaDeHost> = {
     motivo:
       "VIVA (fork): consulta de CNPJ de reserva (`lib/viva/precifica/servicos.ts`), quando a BrasilAPI não responde.",
   },
+  "www.lamoneda.com": {
+    categoria: "FORNECEDOR",
+    motivo: "VIVA (fork): o mesmo site de câmbio da linha `www.lamoneda.com.py` — a varredura lê o domínio também sem o `.py` final.",
+  },
+  "www.bonanzacambios.com": {
+    categoria: "FORNECEDOR",
+    motivo: "VIVA (fork): o mesmo site de câmbio da linha `www.bonanzacambios.com.py` — a varredura lê o domínio também sem o `.py` final.",
+  },
+  "mundialcambios.com": {
+    categoria: "FORNECEDOR",
+    motivo: "VIVA (fork): o mesmo site de câmbio da linha `mundialcambios.com.py` — a varredura lê o domínio também sem o `.py` final.",
+  },
   // ── Web Push: o serviço de push do navegador, destino do envio ──
   "fcm.googleapis.com": {
     categoria: "FORNECEDOR",

@@ -1,3 +1,4 @@
+/* eslint-disable -- VIVA: código do Precifica Viva trazido como está (app embutido); as telas serão reescritas em React. */
 // Precifica Viva dentro do CRM: a mesma window.api do app de PC, falando com as rotas /api/v1/viva/precifica do CRM.
 (function () {
   const BASE = "/api/v1/viva/precifica";

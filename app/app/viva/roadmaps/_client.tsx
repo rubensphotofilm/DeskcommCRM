@@ -7,7 +7,7 @@
  * esta tela não guarda progresso próprio.
  */
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -64,7 +64,15 @@ const SEM_PLANO = "__nenhum__";
 
 export function RoadmapsDaViva() {
   const t = useT();
-  const [criando, setCriando] = useState(false);
+  const params = useSearchParams();
+  // `?negocio=<id>&titulo=<nome>`: vem do Orçamentos, depois de aprovar — abre o
+  // "Novo roadmap" já com o negócio escolhido.
+  const negocioPedido = params.get("negocio");
+  const [criando, setCriando] = useState(Boolean(negocioPedido));
+  const inicial: Negocio | null =
+    negocioPedido && /^[0-9a-f-]{36}$/i.test(negocioPedido)
+      ? { id: negocioPedido, title: params.get("titulo") ?? "", status: "won", contato: null }
+      : null;
 
   const q = useQuery({
     queryKey: ["viva", "roadmaps"],
@@ -149,17 +157,25 @@ export function RoadmapsDaViva() {
         ))}
       </div>
 
-      <NovoRoadmap aberto={criando} onFechar={() => setCriando(false)} />
+      <NovoRoadmap aberto={criando} inicial={inicial} onFechar={() => setCriando(false)} />
     </div>
   );
 }
 
-function NovoRoadmap({ aberto, onFechar }: { aberto: boolean; onFechar: () => void }) {
+function NovoRoadmap({
+  aberto,
+  inicial,
+  onFechar,
+}: {
+  aberto: boolean;
+  inicial: Negocio | null;
+  onFechar: () => void;
+}) {
   const t = useT();
   const router = useRouter();
   const qc = useQueryClient();
   const [busca, setBusca] = useState("");
-  const [negocio, setNegocio] = useState<Negocio | null>(null);
+  const [negocio, setNegocio] = useState<Negocio | null>(inicial);
   const [planoId, setPlanoId] = useState<string>(SEM_PLANO);
   const [mensal, setMensal] = useState("");
 

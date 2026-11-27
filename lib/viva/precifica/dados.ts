@@ -87,12 +87,18 @@ export class ImagemRecusada extends Error {
   }
 }
 
+/**
+ * Guarda uma imagem. `idPedido` serve à importação da pasta do app de PC: a
+ * imagem mantém o id que o documento já cita (`img:<id>`). Se esse id já existe
+ * na organização, devolve o que está lá (importar duas vezes não duplica).
+ */
 export async function guardarImagem(
   db: SupabaseClient,
   organizationId: string,
   dataUrl: string,
   nome: string | undefined,
   baseDaRota: string,
+  idPedido?: string,
 ) {
   const m = /^data:image\/(png|jpe?g|webp|gif);base64,(.+)$/i.exec(dataUrl || "");
   if (!m) throw new ImagemRecusada("imagem inválida", 422);
@@ -101,11 +107,25 @@ export async function guardarImagem(
   if (bytes > TETO_DA_IMAGEM) throw new ImagemRecusada("imagem acima de 12 MB", 413);
   const ext = m[1]!.toLowerCase() === "jpeg" ? "jpg" : m[1]!.toLowerCase();
   const tipo = ext === "jpg" ? "image/jpeg" : `image/${ext}`;
-  const id = novoId();
+  const id = idPedido ? idPedido.toLowerCase() : novoId();
+  if (idPedido && !/^[a-z0-9]{8,40}$/.test(id)) throw new ImagemRecusada("id de imagem inválido", 422);
   const { error } = await db
     .from("viva_precifica_imagens")
     .insert({ id, organization_id: organizationId, nome: (nome || `imagem.${ext}`).slice(0, 200), tipo, base64, bytes });
-  if (error) throw new Error(error.message);
+  if (error) {
+    if ((error as { code?: string }).code === "23505" && idPedido) {
+      // Já existe: só vale se for DESTA organização (o id é chave global).
+      const { data: dona } = await db
+        .from("viva_precifica_imagens")
+        .select("id")
+        .eq("organization_id", organizationId)
+        .eq("id", id)
+        .maybeSingle();
+      if (!dona) throw new ImagemRecusada("esse id de imagem já está em uso", 409);
+    } else {
+      throw new Error(error.message);
+    }
+  }
   return {
     id,
     name: nome || `imagem.${ext}`,

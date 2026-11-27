@@ -119,8 +119,6 @@ CRONS="
 # Idempotente pelo índice único (recurrence_source_id, due_date) — duas rodadas
 # juntas gravam uma ocorrência só.
 */10 * * * *|45|api/v1/cron/task-recurrence
-# VIVA — avisos do roadmap ao cliente (camada da Viva Films, lib/viva/).
-*/2 * * * *|50|api/v1/cron/viva-avisos
 */15 * * * *|45|api/v1/cron/agenda-expira-pendentes
 */15 * * * *|60|api/v1/cron/risk-watcher
 # O CASO PARADO. De hora em hora, e não a cada 5 minutos: o prazo é de 24h, e
@@ -197,6 +195,9 @@ CRONS="
 # catalogo_do_feed (lib/cron/piso-ocioso.ts) faz a batida sair antes de
 # qualquer leitura no banco.
 25 */2 * * *|120|api/v1/cron/catalog-feed-sync
+# VIVA — avisos do roadmap ao cliente (camada da Viva Films, lib/viva/). No fim da
+# lista para não mexer na numeração das linhas que a documentação do CRM cita.
+*/2 * * * *|50|api/v1/cron/viva-avisos
 "
 
 # CRONTAB_PATH é ponto de injeção do teste (tests/shell/scheduler-entrypoint.test.sh).

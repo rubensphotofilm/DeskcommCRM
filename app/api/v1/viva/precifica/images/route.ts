@@ -13,6 +13,8 @@ export const dynamic = "force-dynamic";
 const corpo = z.object({
   dataUrl: z.string().max(18_000_000),
   name: z.string().max(200).optional(),
+  /** Só na importação da pasta do app de PC: manter o id que o documento já cita. */
+  id: z.string().regex(/^[a-z0-9]{8,40}$/i).optional(),
 });
 
 export async function POST(req: NextRequest): Promise<Response> {
@@ -23,7 +25,14 @@ export async function POST(req: NextRequest): Promise<Response> {
   const c = await lerCorpo(req, corpo, e.requestId);
   if (!c.ok) return c.response;
   try {
-    const img = await guardarImagem(e.db, e.organizationId, c.dados.dataUrl, c.dados.name, "/api/v1/viva/precifica");
+    const img = await guardarImagem(
+      e.db,
+      e.organizationId,
+      c.dados.dataUrl,
+      c.dados.name,
+      "/api/v1/viva/precifica",
+      c.dados.id,
+    );
     auditarViva({
       acao: "viva.precifica_imagem",
       organizationId: e.organizationId,
@@ -35,7 +44,8 @@ export async function POST(req: NextRequest): Promise<Response> {
     return ok(img, { requestId: e.requestId, status: 201 });
   } catch (err) {
     if (err instanceof ImagemRecusada) {
-      return fail(err.status === 413 ? "payload_too_large" : "validation_failed", err.message, err.status, {
+      const codigo = err.status === 413 ? "payload_too_large" : err.status === 409 ? "conflict" : "validation_failed";
+      return fail(codigo, err.message, err.status, {
         requestId: e.requestId,
       });
     }

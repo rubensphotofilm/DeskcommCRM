@@ -1,3 +1,4 @@
+/* eslint-disable -- VIVA: código do Precifica Viva trazido como está (app embutido); as telas serão reescritas em React. */
 /* Precifica Viva — versões dos orçamentos, menu de situação e tradução */
 (function () {
   'use strict';

@@ -1,3 +1,4 @@
+/* eslint-disable -- VIVA: código do Precifica Viva trazido como está (app embutido); as telas serão reescritas em React. */
 /* Precifica Viva — telas, navegação, ligação dos campos e inicialização */
 (function () {
   'use strict';
@@ -732,9 +733,12 @@
         ${A.field('Fundo', A.seg('s', 'pdfTheme', s.pdfTheme, [['paper', 'Papel'], ['white', 'Branco'], ['night', 'Noite']], { small: true }))}
         ${A.field('Cor de destaque', `<div class="swatches">${['#c2311e', '#111111', '#1f4fd1', '#1e7a43', '#d9822b', '#7a3fd1'].map((c) => `<button class="sw-c ${c === s.pdfAccent ? 'on' : ''}" data-act="set-accent" data-v="${c}" style="--c:${c}"></button>`).join('')}<label class="sw-c custom"><input type="color" id="set-accent-in" value="${h(s.pdfAccent)}"></label></div>`)}
       </div>`)}
-      ${E.blk('Seus dados', 'tudo fica neste computador', `<p class="hint" style="margin-top:0">O app faz uma cópia de segurança por dia (guarda as últimas 20). Para levar para outro computador, exporte e importe o arquivo.</p>
+      ${document.documentElement.classList.contains('em-crm')
+        ? E.blk('Seus dados', 'guardados no CRM', `<p class="hint" style="margin-top:0">Tudo fica no banco do CRM, para toda a equipe. O CRM guarda uma cópia por dia (as últimas 30). Para trazer o que está no app de PC, use "Importar a pasta do app de PC".</p>`
+          + `<div class="row-btns"><button class="ff-btn" data-act="export">${ICON.down}Exportar backup</button><button class="ff-btn" data-act="import">${ICON.up}Importar backup</button></div>`)
+        : E.blk('Seus dados', 'tudo fica neste computador', `<p class="hint" style="margin-top:0">O app faz uma cópia de segurança por dia (guarda as últimas 20). Para levar para outro computador, exporte e importe o arquivo.</p>
         <div class="row-btns"><button class="ff-btn" data-act="export">${ICON.down}Exportar backup</button><button class="ff-btn" data-act="import">${ICON.up}Importar backup</button><button class="ff-btn is-quiet" data-act="data-folder">${ICON.folder}Abrir pasta dos dados</button></div>`)}
-      ${E.blk('Atalho', '', `<div class="row-btns"><button class="ff-btn" data-act="shortcut">${ICON.shortcut}Criar atalho na Área de Trabalho</button></div>`)}
+      ${document.documentElement.classList.contains('em-crm') ? '' : E.blk('Atalho', '', `<div class="row-btns"><button class="ff-btn" data-act="shortcut">${ICON.shortcut}Criar atalho na Área de Trabalho</button></div>`)}
       ${E.blk('Atalhos de teclado', '', `<div class="keys">${[['Ctrl+N', 'Novo orçamento'], ['Ctrl+P', 'Salvar PDF (no editor)'], ['Ctrl+Z / Ctrl+Y', 'Desfazer / refazer'], ['Ctrl+1…8', 'Trocar de aba'], ['Alt+← / Alt+→', 'Passo anterior / próximo'], ['Esc', 'Fechar janela ou menu']].map(([k, d]) => `<div><span class="kbd mono">${k}</span><span>${d}</span></div>`).join('')}</div>`)}
     </div>`;
     const ai = $('#set-accent-in'); if (ai) ai.onchange = () => { s.pdfAccent = ai.value; A.persist(); V.settings(); };

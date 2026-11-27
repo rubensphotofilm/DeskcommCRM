@@ -233,6 +233,8 @@ const SITES: { arquivo: string; fronteira: string; papel?: "gerador" | "validado
   { arquivo: "lib/api/client.ts", fronteira: "api.idempotency-key", papel: "gerador" },
   { arquivo: "lib/api/idempotency.ts", fronteira: "api.idempotency-key", papel: "validador" },
   { arquivo: "lib/extensions/http.ts", fronteira: "api.idempotency-key", papel: "validador" },
+  // VIVA: avisos do roadmap mandam a chave do aviso à Resend e à API de mensagens do próprio CRM.
+  { arquivo: "lib/viva/roadmap/enviar.ts", fronteira: "api.idempotency-key", papel: "gerador" },
   { arquivo: "app/api/v1/agencia/clientes/route.ts", fronteira: "api.idempotency-key", papel: "validador" },
   { arquivo: "app/api/v1/admin/tenants/route.ts", fronteira: "api.idempotency-key", papel: "validador" },
   { arquivo: "app/api/v1/channel-sessions/route.ts", fronteira: "api.idempotency-key", papel: "validador" },
@@ -391,7 +393,9 @@ describe("a varredura é de classe: site novo de fronteira reprova", () => {
     expect(geradores.length).toBeGreaterThanOrEqual(5);
     for (const { arquivo } of geradores) {
       const fonte = readFileSync(join(RAIZ, arquivo), "utf8");
-      expect(fonte, `${arquivo}: gerador sem fonte de uuid`).toMatch(/random(Id|UUID)\(/);
+      // VIVA: o aviso do roadmap DERIVA o uuid da chave do aviso (uuidDoAviso), para a repetição
+      // depois de resposta perdida levar a mesma chave. Derivado também é fonte de uuid.
+      expect(fonte, `${arquivo}: gerador sem fonte de uuid`).toMatch(/random(Id|UUID)\(|uuidDoAviso\(/);
       for (const [, expr] of fonte.matchAll(/['"]Idempotency-Key['"]:\s*([^,\n}]+)/g)) {
         const v = (expr as string).trim();
         const ehUuid = /random(Id|UUID)\(/.test(v);
