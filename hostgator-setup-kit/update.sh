@@ -589,6 +589,7 @@ if [ -f supabase/baseline.sql ]; then
     # shellcheck source=_viva.sh
     source "$PROJECT_DIR/hostgator-setup-kit/_viva.sh"
     aplicar_banco_da_viva "$PROJECT_DIR" "$PROJECT_DIR/.deskcomm-banco.log"
+    completar_env_da_viva "$PROJECT_DIR/.env" "$PROJECT_DIR"
   fi
   # ── E AS REGRAS DE ISOLAMENTO SÃO CONFERIDAS ──────────────────────────────
   #

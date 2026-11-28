@@ -52,6 +52,12 @@ for f in supabase/viva/*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"
 | `VIVA_CRM_TOKEN` | token `dsk_` para o WhatsApp dos avisos | aviso fica "simulado" |
 | `VIVA_CRM_URL_INTERNA` | onde o app se chama | `http://127.0.0.1:3000` |
 
+Na VPS que ainda tem a Central antiga ao lado (`~/viva/deploy/viva.env`), a
+atualização preenche sozinha o que faltar: `VIVA_RESEND_API_KEY`,
+`VIVA_EMAIL_FROM`, `VIVA_EMAIL_REPLY_TO`, `VIVA_URL_PUBLICA` e, se o token da
+Central tiver o escopo `mcp:write`, `VIVA_CRM_TOKEN` (`completar_env_da_viva`
+em `hostgator-setup-kit/_viva.sh`). Nunca troca uma linha `VIVA_` que já existe.
+
 ## Roadmap
 
 O roadmap de um negócio é montado das **tarefas** dele. O "molde" de cada
